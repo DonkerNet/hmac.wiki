@@ -2,7 +2,17 @@ The following tutorial explains how to sign an HTTP request.
 
 You will only need the **Donker.Hmac** assembly for this.
 
-# Creating a configuration
+# Table of contents
+
+- [1. Creating a configuration](#1-creating-a-configuration)
+- [2. Working with keys](#2-working-with-keys)
+- [3. Creating the signer](#3-creating-the-signer)
+- [4. Setting up the request](#4-setting-up-the-request)
+- [5. Extracting the data for signing](#5-extracting-the-data-for-signing)
+- [6. Creating the signature](#6-creating-the-signature)
+- [7. Adding the signature to the request](#7-adding-the-signature-to-the-request)
+
+# 1. Creating a configuration
 
 Before creating or validating a signature can be done, a configuration must first be created.
 
@@ -80,7 +90,7 @@ _Optional._
 
 You can specify additional headers to include into the signature with this property, if you like. When a signature is created, the values of these headers will be canonicalized and included.
 
-# Working with keys
+# 2. Working with keys
 
 In order to create a unique signature, we'll need to use a key that is only known by the client and server. This key will not be sent with the request itself, but will be used when creating the signature. If the client and server use different keys, the signature will differ and authentication will fail.
 
@@ -96,7 +106,7 @@ Of course, these are some very basic implementations. It's recommended to create
 IHmacKeyRepository keyRepository = new SingleUserHmacKeyRepository("John Doe", "abc123def456ghi789");
 ```
 
-#Creating the signer
+# 3. Creating the signer
 
 Once you have a configuration and repository, a signer can be created.
 
@@ -106,7 +116,7 @@ IHmacSigner signer = new HmacSigner(configuration, keyRepository);
 
 The signer is responsible for actually creating the signature of the request and everything required to make that possible.
 
-# Setting up the request
+# 4. Setting up the request
 
 **The _Content-MD5_ header**
 
@@ -155,7 +165,7 @@ If any additional headers were specified in the configuration, these need to be 
 request.Headers["X-Example-Custom-Header"] = "some example value";
 ```
 
-# Extracting the data for signing
+# 5. Extracting the data for signing
 
 Once the request has been set up you can use the signer to extract the data to include in the signature.
 
@@ -176,7 +186,7 @@ The following signature data is extracted from the request:
 - The absolute request URI, if this was specified in the configuration;
 - The additional custom headers if those were specified in the configuration.
 
-# Creating the signature
+# 6. Creating the signature
 
 With the extracted signature data, the actual signature can be created.
 
@@ -216,13 +226,13 @@ As you can see, only the HTTP method and _Content-Type_ are always included in t
 
 The following example shows a request and what the resulting string representation could look like, depending on the configuration.
 
-'... example request to be included ...'
+`... example request to be included ...`
 
-'... example string representation to be included ...'
+`... example string representation to be included ...`
 
 Finally, the string representation will converted into bytes using the configured encoding and will be hashed using the correct key, which is also converted to bytes using the same encoding. The configured HMAC algorithm will then be used to create the hash and this hash then be converted into a base64 string.
 
-# Adding the signature to the request
+# 7. Adding the signature to the request
 
 You can add the _Authorization_ header with the signature using the signer.
 
