@@ -4,13 +4,13 @@ You will only need the **Donker.Hmac** assembly for this.
 
 # Table of contents
 
-- [1. Creating a configuration](#1-creating-a-configuration)
-- [2. Working with keys](#2-working-with-keys)
-- [3. Creating the signer](#3-creating-the-signer)
-- [4. Setting up the request](#4-setting-up-the-request)
-- [5. Extracting the data for signing](#5-extracting-the-data-for-signing)
-- [6. Creating the signature](#6-creating-the-signature)
-- [7. Adding the signature to the request](#7-adding-the-signature-to-the-request)
+1. [Creating a configuration](#1-creating-a-configuration)
+2. [Working with keys](#2-working-with-keys)
+3. [Creating the signer](#3-creating-the-signer)
+4. [Setting up the request](#4-setting-up-the-request)
+5. [Extracting the data for signing](#5-extracting-the-data-for-signing)
+6. [Creating the signature](#6-creating-the-signature)
+7. [Adding the signature to the request](#7-adding-the-signature-to-the-request)
 
 # 1. Creating a configuration
 
