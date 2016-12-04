@@ -45,7 +45,7 @@ In order to create a unique signature, a special key will be used for signing. I
 **AuthorizationScheme**  
 _Required._
 
-Once the signature has been created, it will be placed in the official _Authorization_ HTTP header of the request. This header has the following format:
+Once the signature has been created, it will be placed in the official _Authorization_ HTTP header of the request. This header will have the following format:
 
 `Authorization: <scheme> <data>`
 
@@ -200,8 +200,13 @@ The signer will first create a string representation of the signature data, by c
 - The _Content-MD5_ value has it's leading and trailing whitespace removed;
 - The _Content-Type_ value has it's leading and trailing whitespace removed and is converted to lowercase;
 - The _Date_ value has it's leading and trailing whitespace removed;
-- The username stays unaltered;
-- The request URI has it's leading and trailing whitespace removed.
+- The username stays unaltered.
+
+If the request URI is included, it will be canonicalized in the following way:
+
+- It's leading and trailing whitespace are removed;
+- The scheme and hostname are converted to lowercase;
+- The default port is included if no port was specified (this value is -1 if no default port is known for the scheme).
 
 If additional headers are included in the signature, these will also be canonicalized in the following way:
 
@@ -224,13 +229,19 @@ Finally, all these values are joined in a single string representation, separate
 
 As you can see, only the HTTP method and _Content-Type_ are always included in the signature. The rest is only included, depending on the configuration. If something is not included, an empty string will be inserted instead. The more you include, the more reliable the signature becomes.
 
-The following example shows a request and what the resulting string representation could look like, depending on the configuration.
+The following example, based on the example projects included with this library, shows a string representation of the signature.
 
-`... example request to be included ...`
+```
+POST
+5tidf6GzDVuY5uWxqhlacw==
+application/json
+Sun, 04 Dec 2016 15:18:01 GMT
+Neo
+x-custom-header:Knock knock...
+http://localhost:49774/
+```
 
-`... example string representation to be included ...`
-
-Finally, the string representation will converted into bytes using the configured encoding and will be hashed using the correct key, which is also converted to bytes using the same encoding. The configured HMAC algorithm will then be used to create the hash and this hash then be converted into a base64 string.
+Finally, the string representation will converted into bytes using the configured encoding and will be hashed using the correct key, which is also converted to bytes using the same encoding. The configured HMAC algorithm will then be used to create the hash and this hash will be converted into a base64 string.
 
 # 7. Adding the signature to the request
 
@@ -240,9 +251,25 @@ You can add the _Authorization_ header with the signature using the signer.
 signer.AddAuthorizationHeader(request, signature);
 ```
 
-The header will look something like this, depending on the configured scheme and created signature of course:
+The following example, based on the example projects included with this library, shows what the final request will look like once the _Authorization_ header is added.
 
-`Authorization: HMAC ZNIcDaGKZE45U24feUeaO6pZ9e7K/E1IDBf5/uktt8A3Y4Rl6nle9h0KxP1IRJGBiFZjMegci1Ya58prv/vH6Q==`
+```
+POST http://localhost:49774/ HTTP/1.1
+X-Auth-User: Neo
+Date: Sun, 04 Dec 2016 15:16:23 GMT
+Content-MD5: 5tidf6GzDVuY5uWxqhlacw==
+Authorization: HMAC 2z81TcSV6YJaAXlPHeHrQr12OPIdbNOhCMt8UOMUhsutY7TY3E7N/ufd1am1kKdAdFNA/9MaJBWdvsPxgpbSPA==
+Accept: application/json, application/xml, text/json, text/x-json, text/javascript, text/xml, application/json
+X-Custom-Header: Knock knock...
+User-Agent: RestSharp/105.2.3.0
+Content-Type: application/json
+Host: localhost:49774
+Content-Length: 22
+Accept-Encoding: gzip, deflate
+Connection: Keep-Alive
+
+{"Value":"sunglasses"}
+```
 
 Keep in mind that only a single _Authorization_ header is allowed, so any existing ones will be removed first.
 
