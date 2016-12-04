@@ -2,6 +2,12 @@ The following tutorial explains how to validate an HTTP request.
 
 You will only need the **Donker.Hmac** assembly for this.
 
+# Table of contents
+
+1. [Creating the validator](#1-creating-the-validator)
+2. [Validating the request](#2-validating-the-request)
+3. [Interpreting the result](#3-interpreting-the-result)
+
 # 1. Creating the validator
 
 Before you can create a validator, you will need a configuration and signer. See the _[[Signing a request|Signing-a-request]]_ page for more information, as we will use the same configuration and signer used there.
