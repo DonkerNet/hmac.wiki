@@ -151,7 +151,7 @@ request.Headers[HmacConstants.DateHeaderName] = dateString;
 
 **The custom username header**
 
-If the `UserHeadName` was configured in the configuration, you will need to add this username to the configured header. The signer and validator will retrieve the username from this header and use it to retrieve the key from the repository.
+If the `UserHeaderName` was configured in the configuration, you will need to add a username to this configured header. The signer and validator will retrieve the username from this header and use it to retrieve the key from the repository.
 
 ```C#
 request.Headers["X-Auth-User"] = "John Doe";
