@@ -23,7 +23,7 @@ IHmacConfiguration configuration = new HmacConfiguration
     UserHeaderName = "X-Auth-User",
     AuthorizationScheme = "HMAC",
     SignatureDataSeparator = "\r\n",
-    SignatureEncoding = Encoding.UTF8,
+    SignatureEncoding = "UTF-8",
     HmacAlgorithm = "HMACSHA512",
     MaxRequestAge = TimeSpan.FromMinutes(15),
     SignRequestUri = true,
@@ -59,7 +59,7 @@ All the elements of the request that are included in the signature will first be
 **SignatureEncoding**  
 _Required._
 
-The encoding used when converting the signature string and key into bytes before creating the signature hash.
+The name of the encoding used when converting the signature string and key into bytes before creating the signature hash.
 See the following page for available encoding types:
 https://msdn.microsoft.com/en-us/library/system.text.encoding(v=vs.110).aspx
 
@@ -227,7 +227,7 @@ Finally, all these values are joined in a single string representation, separate
 - Canonicalized additional headers;
 - Request URI.
 
-As you can see, only the HTTP method and _Content-Type_ are always included in the signature. The rest is only included, depending on the configuration. If something is not included, an empty string will be inserted instead. The more you include, the more reliable the signature becomes.
+As you can see, only the HTTP method and _Content-Type_ are always included in the signature. The rest is only included, depending on the configuration. If something is not included, an empty string will be inserted instead. The less you include, the less reliable the signature becomes.
 
 The following example, based on the example projects included with this library, shows a string representation of the signature.
 
@@ -248,7 +248,7 @@ Finally, the string representation will converted into bytes using the configure
 You can add the _Authorization_ header with the signature using the signer.
 
 ```C#
-signer.AddAuthorizationHeader(request, signature);
+signer.SetAuthorizationHeader(request, signature);
 ```
 
 The following example, based on the example projects included with this library, shows what the final request will look like once the _Authorization_ header is added.
