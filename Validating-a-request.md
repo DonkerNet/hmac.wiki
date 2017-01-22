@@ -53,16 +53,35 @@ switch (result.ResultCode)
 
 The following result codes are possible.
 
-| Code | Text                 | Description                                                     |
-| :--- | :------------------- | :-------------------------------------------------------------- |
-| 0    | OK                   | No error occured.                                               |
-| 1    | DateMissing          | The date header could not be found.                             |
-| 2    | DateInvalid          | The date expired or is set in the future.                       |
-| 3    | UsernameMissing      | The username is required but not found.                         |
-| 4    | KeyMissing           | No key was found.                                               |
-| 5    | BodyHashMismatch     | The Content-MD5 body hash does not match the one in the header. |
-| 6    | AuthorizationMissing | The authorization header could not be found or was empty.       |
-| 7    | AuthorizationInvalid | The authorization header was in an incorrect format.            |
-| 8    | SignatureMismatch    | The signatures do not match.                                    |
+| Code | Text                 | Description                                                            |
+| :--- | :------------------- | :--------------------------------------------------------------------- |
+| 0    | OK                   | No error occured.                                                      |
+| 1    | DateMissing          | The date header could not be found.                                    |
+| 2    | DateInvalid          | The date expired or is set in the future.                              |
+| 3    | UsernameMissing      | The username is required but not found.                                |
+| 4    | KeyMissing           | No key was found.                                                      |
+| 5    | BodyHashMismatch     | The Content-MD5 body hash does not match the one in the header.        |
+| 6    | AuthorizationMissing | The authorization header could not be found or was empty.              |
+| 7    | AuthorizationInvalid | The authorization header was in an incorrect format.                   |
+| 8    | SignatureMismatch    | The signatures do not match.                                           |
+| 9    | BodyHashMissing      | The Content-MD5 body hash was expected but not present in the headers. |
 
-Of course, some results are only available depending on the configuration. For example, you will technically never get a _BodyHashMismatch_ error if Content-MD5 validation has been disabled in the configuration.
+Of course, some results are only available depending on the configuration. For example, you shouln't get a _BodyHashMismatch_ error if Content-MD5 validation has been disabled in the configuration.
+
+# 4. On failed authentication
+
+When authentication fails, HTTP status code 401 should be returned in the response. RFC 7235 states that a 401 response should also contain a WWW-Authenticate header that describes the form of authentication required. The validator has a method for adding the WWW-Authenticate header. See the example below:
+
+```C#
+HttpResponseBase response;
+
+...
+
+validator.AddWwwAuthenticateHeader(response, "HMAC");
+```
+
+I'd also recommend placing the validation error code in a custom response header, so that the client knows what went wrong without having to rely on the error message. For example:
+
+```C#
+response.Headers["X-Auth-ErrorCode"] = result.ResultCode;
+```
