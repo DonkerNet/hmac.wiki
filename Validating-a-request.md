@@ -71,7 +71,7 @@ Of course, some results are only available depending on the configuration. For e
 
 # 4. On failed authentication
 
-When authentication fails, HTTP status code 401 should be returned in the response. RFC 7235 states that a 401 response should also contain a WWW-Authenticate header that describes the form of authentication required. The validator has a method for adding the WWW-Authenticate header. See the example below:
+When authentication fails, HTTP status code 401 should be returned in the response. [RFC 7235](https://tools.ietf.org/html/rfc7235#section-4.1) states that a 401 response should also contain a _WWW-Authenticate_ header that describes the form of authentication required. The validator has a method for adding the _WWW-Authenticate_ header. See the example below:
 
 ```C#
 HttpResponseBase response;
@@ -81,7 +81,7 @@ HttpResponseBase response;
 validator.AddWwwAuthenticateHeader(response, "HMAC");
 ```
 
-I'd also recommend placing the validation error code in a custom response header, so that the client knows what went wrong without having to rely on the error message. For example:
+I'd also recommend placing the validation error code in a custom response header, so that you can use that on the client side to know what went wrong without having to rely on the error message. For example:
 
 ```C#
 response.Headers["X-Auth-ErrorCode"] = result.ResultCode;
