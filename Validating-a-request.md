@@ -7,6 +7,7 @@ You will only need the **Donker.Hmac** assembly for this.
 1. [Creating the validator](#1-creating-the-validator)
 2. [Validating the request](#2-validating-the-request)
 3. [Interpreting the result](#3-interpreting-the-result)
+4. [On failed authentication](#4-on-failed-authentication)
 
 # 1. Creating the validator
 
